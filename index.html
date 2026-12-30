@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>بيت الخنجر غاليري</title>
+<title>سهلها الخنجر</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="اعرف كيف تشغّل منتجات الخنجر غاليري خطوة بخطوة، بمجسمات ثلاثية الأبعاد.">
-<meta name="theme-color" content="#102B87"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png"><meta name="apple-mobile-web-app-title" content="الخنجر غاليري">
-<meta property="og:title" content="بيت الخنجر غاليري"><meta property="og:description" content="استكشف منتجاتنا وتعرّف على طريقة تشغيلها بتجربة ثلاثية الأبعاد"><meta property="og:image" content="https://emd-business.github.io/alkhanjar-app/icons/share.png"><meta property="og:url" content="https://emd-business.github.io/alkhanjar-app/"><meta property="og:locale" content="ar_OM">
+<meta name="theme-color" content="#102B87"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png"><meta name="apple-mobile-web-app-title" content="سهلها الخنجر">
+<meta property="og:title" content="سهلها الخنجر"><meta property="og:description" content="استكشف منتجاتنا وتعرّف على طريقة تشغيلها بتجربة ثلاثية الأبعاد"><meta property="og:image" content="https://emd-business.github.io/alkhanjar-app/icons/share.png"><meta property="og:url" content="https://emd-business.github.io/alkhanjar-app/"><meta property="og:locale" content="ar_OM">
 <script src="config.js"></script><script src="app.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
@@ -61,7 +61,7 @@ h1,h2,h3{font-weight:800;line-height:1.3;margin:0;text-wrap:balance}p{margin:0}a
 .sheet form button{width:100%;height:50px;border-radius:15px;background:var(--blue);color:#fff;font-weight:700}
 @media(prefers-reduced-motion:reduce){#nav,#nav>*,.sheet li a{transition:none}.sheet[open]{animation:none}}
 </style></head><body>
-<main id="all"><header id="hi"><a id="gear" href="#owner" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>لوحة المالك</a><i id="sign" role="img" aria-label="الخنجر غاليري"></i><h1>أهلًا وسهلًا فيك في بيت الخنجر غاليري</h1><p>استكشف منتجاتنا وتعرّف على طريقة تشغيلها بتجربة تفاعلية ثلاثية الأبعاد</p></header>
+<main id="all"><header id="hi"><a id="gear" href="#owner" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>لوحة التحكم</a><i id="sign" role="img" aria-label="الخنجر غاليري"></i><h1>أهلًا وسهلًا فيك في بيت الخنجر غاليري</h1><p>استكشف منتجاتنا وتعرّف على طريقة تشغيلها بتجربة تفاعلية ثلاثية الأبعاد</p></header>
 <div class="w" id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث باسم المنتج أو رقم الموديل" aria-label="ابحث باسم المنتج أو رقم الموديل" autocomplete="off" enterkeyhint="search"></div>
 <section class="w" id="home"><h2 class="t">أقسام البيت</h2><div id="cats"></div></section>
 <section class="w" id="res" hidden><h2 class="t" id="cnt" aria-live="polite"></h2><div class="items" id="found"></div><p id="none" hidden>ما لقينا منتج بهذا الاسم. جرّب كلمة أقصر، أو رقم الموديل بدون AG.</p></section></main>
@@ -134,7 +134,7 @@ for(const d of document.querySelectorAll('.sheet'))d.onclick=e=>{if(e.target===d
 q.onfocus=()=>nav.classList.toggle('off',matchMedia('(pointer:coarse)').matches);q.onblur=()=>nav.classList.remove('off');
 // the owner's changes: read live; only the owner and editors get the owner's panel (assets is null for everybody else, and the database refuses their writes)
 let shop=null,due=0;
-const panel=()=>{if(window.ownerPanel)return ownerPanel($('#own'),shop);if(!panel.on){panel.on=1;$('#own').innerHTML='<p style="padding:40px;text-align:center">تفتح لوحة المالك</p>';const j=document.createElement('script');j.src='owner.js';j.onload=()=>{if(!$('#own').hidden)ownerPanel($('#own'),shop)};j.onerror=()=>{panel.on=0;$('#own').innerHTML='<p style="padding:40px;text-align:center">ما فتحت اللوحة. تأكد من الإنترنت وارجع افتحها.</p>'};document.head.append(j)}};
+const panel=()=>{if(window.ownerPanel)return ownerPanel($('#own'),shop);if(!panel.on){panel.on=1;$('#own').innerHTML='<p style="padding:40px;text-align:center">تفتح لوحة التحكم</p>';const j=document.createElement('script');j.src='owner.js';j.onload=()=>{if(!$('#own').hidden)ownerPanel($('#own'),shop)};j.onerror=()=>{panel.on=0;$('#own').innerHTML='<p style="padding:40px;text-align:center">ما فتحت اللوحة. تأكد من الإنترنت وارجع افتحها.</p>'};document.head.append(j)}};
 const again=()=>{clearTimeout(due);due=setTimeout(()=>{const y=scrollY,o=open;draw();if(q.value)find();if(!$('#own').hidden){}else if(o&&P[o]){for(const s of document.querySelectorAll('#cat>section'))s.hidden=true}else{go();if(!o)scrollTo(0,y)}shop?.changed?.()},60)};
 list='';draw();addEventListener('hashchange',go);go();
 (async()=>{if(!window.claude?.use)return;const[db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);if(!db)return;

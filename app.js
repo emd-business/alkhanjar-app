@@ -1,7 +1,7 @@
 // The shop's app outside Claude: the same page, with the owner's changes kept in Supabase (config.js), plus install and offline.
 // It offers the page the two services it asks for, claude.use('db') and claude.use('assets'). Without config.js values the app shows the built list.
 {
-const {url,key}=window.CFG||{},$=s=>document.querySelector(s),KINDS=['products','cats','branches','contacts','texts'];
+const {url,key}=window.CFG||{},apk=/KhanjarApp/.test(navigator.userAgent),boss=/KhanjarOwner/.test(navigator.userAgent),$=s=>document.querySelector(s),KINDS=['products','cats','branches','contacts','texts'];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch{}};
 let ses=get('own-session'),items=get('shop-items')||{},fresh=false,subs=[];
 if(url)window.PICS=url+'/storage/v1/object/public/pics/';
@@ -27,18 +27,18 @@ if(url){const again=()=>load().catch(()=>{});again();document.addEventListener('
 // ---- the owner's way in: #owner
 const css=document.createElement('style');css.textContent=`#login label{display:grid;gap:4px;font-weight:700;font-size:15px;margin-top:12px}#login input{width:100%;min-height:50px;padding:9px 13px;border:1px solid #cfd4e3;border-radius:13px;font:500 16px Tajawal,sans-serif;direction:ltr;text-align:right}#login input:focus{outline:3px solid var(--gold)}#login .er{color:#b3261e;font-weight:700;min-height:24px;margin:8px 0}#login button+button{margin-top:8px;background:#fff;color:var(--blue);border:1px solid #cfd4e3}
 #inst{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:12px;background:var(--blue);color:#fff;border-radius:18px}#inst img{width:48px;height:48px;border-radius:12px}#inst b{display:block;font-size:16.5px;line-height:1.35}#inst span{font-size:14.5px;line-height:1.4;display:block}#inst div{flex:1}#inst button{min-height:44px;padding:0 16px;border-radius:13px;background:var(--gold);color:#101c4a;font-weight:800}`;document.head.append(css);
-const login=first=>{let d=$('#login');if(!d){d=document.createElement('dialog');d.id='login';d.className='sheet';d.setAttribute('aria-labelledby','hl');document.body.append(d);d.addEventListener('close',()=>{if(location.hash==='#owner'&&!ses)location.hash='all'})}
- d.innerHTML=`<h2 id="hl">${first?'أول دخول للمالك':'دخول المالك'}</h2><form novalidate>${first?'<label>رمز التفعيل<input name="code" autocomplete="off" inputmode="numeric"></label>':''}<label>البريد الإلكتروني<input name="email" type="email" autocomplete="username"></label><label>${first?'اختر كلمة سر، 8 أحرف أو أكثر':'كلمة السر'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}"></label><p class="er" role="alert"></p><button type="submit">${first?'فعّل وادخل':'دخول'}</button><button type="button">${first?'عندي حساب':'أول مرة؟ عندي رمز تفعيل'}</button></form>`;
+const login=first=>{let d=$('#login');if(!d){d=document.createElement('dialog');d.id='login';d.className='sheet';d.setAttribute('aria-labelledby','hl');document.body.append(d);d.addEventListener('close',()=>{if(boss&&!ses)return setTimeout(()=>login(false));if(location.hash==='#owner'&&!ses)location.hash='all'})}
+ d.innerHTML=`<h2 id="hl">${first?'أول دخول للوحة التحكم':'دخول لوحة التحكم'}</h2><form novalidate>${first?'<label>رمز التفعيل<input name="code" autocomplete="off" inputmode="numeric"></label>':''}<label>البريد الإلكتروني<input name="email" type="email" autocomplete="username"></label><label>${first?'اختر كلمة سر، 8 أحرف أو أكثر':'كلمة السر'}<input name="pass" type="password" autocomplete="${first?'new-password':'current-password'}"></label><p class="er" role="alert"></p><button type="submit">${first?'فعّل وادخل':'دخول'}</button><button type="button">${first?'عندي حساب':'أول مرة؟ عندي رمز تفعيل'}</button></form>`;
  const f=d.querySelector('form'),er=t=>f.querySelector('.er').textContent=t;f.querySelector('[type=button]').onclick=()=>login(!first);
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('[type=submit]'),email=f.email.value.trim(),password=f.pass.value;if(!/^\S+@\S+\.\S+$/.test(email))return er('اكتب البريد الإلكتروني صح.');if(password.length<8)return er('كلمة السر 8 أحرف أو أكثر.');b.disabled=true;er('');
   try{if(first){const r=await fetch(url+'/functions/v1/owner-setup',{method:'POST',headers:{'content-type':'application/json',apikey:key},body:JSON.stringify({code:f.code.value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).trim(),email,password})});if(!r.ok){b.disabled=false;return er(r.status===403?'رمز التفعيل غلط أو انتهى.':'ما ضبط التفعيل. جرّب مرة ثانية.')}}
    await auth('password',{email,password});location.reload()}catch(x){b.disabled=false;er(x.code==='not_granted'?'البريد أو كلمة السر غلط.':'ما فيه اتصال. جرّب مرة ثانية.')}};
  if(!d.open)d.showModal()};
-const own=()=>{if(url&&location.hash==='#owner'&&!ses)login(false)};addEventListener('hashchange',own);addEventListener('DOMContentLoaded',own);
+const own=()=>{if(url&&(boss||location.hash==='#owner')&&!ses)login(false)};addEventListener('hashchange',own);addEventListener('DOMContentLoaded',own);
 
 // ---- on the phone's home screen, and without internet
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone||window!==top,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
+if(!apk&&'serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const inApp=apk||matchMedia('(display-mode: standalone)').matches||navigator.standalone||window!==top,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
 const offer=()=>{if(inApp||$('#inst')||!(ask||ios))return;const d=document.createElement('div');d.id='inst';d.innerHTML=`<img src="icons/192.png" alt=""><div><b>ثبّت التطبيق على جوالك</b><span>${ask?'يفتح بضغطة، وحتى بدون إنترنت.':'اضغط زر المشاركة تحت، ثم "إضافة إلى الشاشة الرئيسية".'}</span></div>${ask?'<button>ثبّت</button>':''}`;$('#home').prepend(d);const b=d.querySelector('button');if(b)b.onclick=async()=>{const a=ask;ask=null;await a.prompt();d.remove()}};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;offer()});addEventListener('appinstalled',()=>$('#inst')?.remove());addEventListener('DOMContentLoaded',offer);
 }

@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "لوحة المالك، الخنجر غاليري",
- "short_name": "لوحة المالك",
+ "name": "مختبر الخنجر غاليري",
+ "short_name": "Khanjar Lab",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
