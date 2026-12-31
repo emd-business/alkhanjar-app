@@ -136,7 +136,7 @@ const send=d=>$('#view iframe')?.contentWindow?.postMessage(d,'*');
 const full=v=>{$('#one').classList.toggle('full',v);if(v)root.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 addEventListener('message',e=>{if(e.source===$('#view iframe')?.contentWindow&&typeof e.data?.full==='boolean')full(e.data.full)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#one').classList.contains('full')){full(false);send({full:false})}});
-const route=()=>{const id=location.hash.slice(1),own=id==='owner'&&!!shop,p=Object.hasOwn(P,id)?P[id]:null,c=!p&&id.startsWith('c-')&&document.getElementById('s-'+id.slice(2))?id.slice(2):'';
+const route=()=>{const id=location.hash.slice(1),own=id==='owner'&&!!shop,p=Object.prototype.hasOwnProperty.call(P,id)?P[id]:null,c=!p&&id.startsWith('c-')&&document.getElementById('s-'+id.slice(2))?id.slice(2):'';
  $('#all').hidden=!!p||!!c||own;$('#own').hidden=!own;if(own)panel();$('#cat').hidden=!c;$('#one').hidden=!p;if(!p&&$('#one').classList.contains('full'))full(false);
  if(!p){$('#view').replaceChildren();const was=open;open='';
   for(const s of document.querySelectorAll('#cat>section'))s.hidden=s.id!=='s-'+c;

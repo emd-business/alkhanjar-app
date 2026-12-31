@@ -37,6 +37,8 @@ const login=first=>{let d=$('#login');if(!d){d=document.createElement('dialog');
 const own=()=>{if(url&&(boss||location.hash==='#owner')&&!ses)login(false)};addEventListener('hashchange',own);addEventListener('DOMContentLoaded',own);
 
 // ---- on the phone's home screen, and without internet
+// once: drop the product pages kept before 2026-12-31, which stood still on iPhones with Reduce Motion
+if(!apk&&self.caches&&get('pages-kept')!==2)caches.open('khanjar-1').then(async c=>{let n=0;for(const r of await c.keys())if(/[^/]\.html$/.test(new URL(r.url).pathname))n+=await c.delete(r);put('pages-kept',2);const f=n&&$('#view iframe');if(f)f.src=f.getAttribute('src')}).catch(()=>{});
 if(!apk&&'serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const inApp=apk||matchMedia('(display-mode: standalone)').matches||navigator.standalone||window!==top,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
 const offer=()=>{if(inApp||$('#inst')||!(ask||ios))return;const d=document.createElement('div');d.id='inst';d.innerHTML=`<img src="icons/192.png" alt=""><div><b>ثبّت التطبيق على جوالك</b><span>${ask?'يفتح بضغطة، وحتى بدون إنترنت.':'اضغط زر المشاركة تحت، ثم "إضافة إلى الشاشة الرئيسية".'}</span></div>${ask?'<button>ثبّت</button>':''}`;$('#home').prepend(d);const b=d.querySelector('button');if(b)b.onclick=async()=>{const a=ask;ask=null;await a.prompt();d.remove()}};
