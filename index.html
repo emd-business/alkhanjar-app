@@ -59,11 +59,18 @@ h1,h2,h3{font-weight:800;line-height:1.3;margin:0;text-wrap:balance}p{margin:0}a
 .sheet .br li{padding:12px 14px;border-radius:16px;background:#F5F6FA;border:1px solid var(--line)}.br h3{font-size:17.5px;color:var(--blue)}.br small{font-weight:500;font-size:14px;color:var(--soft);margin-inline-start:8px}.br p{display:flex;gap:7px;margin:3px 0 10px;font-size:14.5px;color:var(--ink)}.sheet .br svg{width:20px;height:20px}.br p svg{margin-top:1px}
 .br div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sheet .br li a{min-height:44px;justify-content:center;gap:7px;padding:4px 8px;border-radius:13px;background:#fff;color:var(--blue);font-weight:700;font-size:15.5px}.sheet .br li a.go{background:var(--blue);border-color:var(--blue);color:#fff}.sheet .br .go svg{color:var(--gold)}
 .sheet form button{width:100%;height:50px;border-radius:15px;background:var(--blue);color:#fff;font-weight:700}
+/* the timed offer: a window on opening, and a strip on the front page */
+#ost{display:flex;align-items:center;gap:11px;width:100%;margin-top:14px;padding:8px 10px;border-radius:18px;background:var(--blue);color:#fff;text-align:start;transition:transform .22s ease}#ost:active{transform:scale(.97)}#ost img{flex:none;width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff}#ost span{flex:1;font-size:14.5px;line-height:1.35}#ost b{display:block;color:var(--gold);font-size:16px}#ost bdi{flex:none;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+#offer{padding:0;overflow:hidden;text-align:center}#offer .top{background:var(--blue);padding:15px 60px 50px}#offer h2{color:var(--gold);font-size:23px}#offer .x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;padding:0;border-radius:14px;background:#ffffff2b;color:#fff}#offer .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;display:block;margin:auto}
+#offer .bd{overflow-y:auto;margin-top:-38px;padding:0 16px 16px}#offer .bd>img{display:block;width:100%;height:clamp(130px,29dvh,230px);object-fit:contain;padding:8px;background:radial-gradient(#fff,#F1F3F9);border:1px solid var(--line);border-radius:20px}#offer h3{margin-top:11px;font-size:19px;color:var(--blue)}#offer .bd p{font-size:15.5px;color:var(--soft);white-space:pre-line}
+#offer .pr{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-top:4px;font-weight:800;font-size:24px;color:var(--blue)}#offer .pr s{font-weight:500;font-size:16.5px;color:var(--soft)}
+#offer .tm{display:flex;justify-content:center;gap:8px;margin:10px 0 12px;direction:ltr}#offer .tm span{width:72px;padding:7px 0 5px;border-radius:14px;background:#0b1438;color:#fff;font-size:13.5px;line-height:1.3}#offer .tm b{display:block;color:var(--gold);font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+#offer .do{display:grid;gap:8px}#offer .do a{display:grid;place-items:center;min-height:50px;border-radius:15px;background:var(--blue);color:#fff;font-weight:700}#offer .do a+a{background:#fff;color:var(--blue);border:1px solid #cfd4e3}
 @media(prefers-reduced-motion:reduce){#nav,#nav>*,.sheet li a{transition:none}.sheet[open]{animation:none}}
 </style></head><body>
 <main id="all"><header id="hi"><a id="gear" href="#owner" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>لوحة التحكم</a><i id="sign" role="img" aria-label="الخنجر غاليري"></i><h1>أهلًا وسهلًا فيك في بيت الخنجر غاليري</h1><p>استكشف منتجاتنا وتعرّف على طريقة تشغيلها بتجربة تفاعلية ثلاثية الأبعاد</p></header>
 <div class="w" id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث باسم المنتج أو رقم الموديل" aria-label="ابحث باسم المنتج أو رقم الموديل" autocomplete="off" enterkeyhint="search"></div>
-<section class="w" id="home"><h2 class="t">أقسام البيت</h2><div id="cats"></div></section>
+<section class="w" id="home"><button type="button" id="ost" hidden></button><h2 class="t">أقسام البيت</h2><div id="cats"></div></section>
 <section class="w" id="res" hidden><h2 class="t" id="cnt" aria-live="polite"></h2><div class="items" id="found"></div><p id="none" hidden>ما لقينا منتج بهذا الاسم. جرّب كلمة أقصر، أو رقم الموديل بدون AG.</p></section></main>
 <main id="cat" hidden></main>
 <section id="one" hidden><div class="bar"><a class="back" id="back" href="#all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><h1><span id="name"></span><small id="mod" dir="ltr" style="text-align:right"></small></h1></div><div id="view"></div></section>
@@ -71,6 +78,7 @@ h1,h2,h3{font-weight:800;line-height:1.3;margin:0;text-wrap:balance}p{margin:0}a
 <nav id="nav" aria-label="التنقل"><a href="#all" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.500L12 4l8 6.500V18a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18z"/><path d="M9.500 20.500V14h5v6.500"/></svg>الرئيسية</a><a href="#sections" data-n="sections"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>الأقسام</a><button type="button" data-d="branches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.800C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.500"/></svg>الفروع</button><button type="button" data-d="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.200 20l1.200-3.900A8.300 8.300 0 1 1 8.600 19z"/></svg>التواصل</button></nav>
 <dialog class="sheet" id="branches" aria-labelledby="hb"><h2 id="hb">فروعنا</h2><p id="nb"></p><ul class="br" tabindex="0" aria-label="قائمة الفروع"></ul><form method="dialog"><button>إغلاق</button></form></dialog>
 <dialog class="sheet" id="contact" aria-labelledby="hc"><h2 id="hc">تواصل معنا</h2><p>للطلبات والاستفسار عن المنتجات والصيانة.</p><ul></ul><form method="dialog"><button>إغلاق</button></form></dialog>
+<dialog class="sheet" id="offer" aria-labelledby="ho"></dialog>
 <script>{
 const $=s=>document.querySelector(s),root=document.documentElement;
 // what the shop shows: BASE is made by build.py; the owner's changes (owner.js) are kept in the page's database, one document per item, and are laid over it
@@ -102,6 +110,22 @@ const draw=()=>{
  $('#contact ul').innerHTML=LIST('contacts').map(c=>{const k=I[c.kind]?c.kind:'tel';return`<li><a href="${esc(k==='web'?webOf(c.value):k==='wa'?'https://wa.me/'+num(c.value):'tel:+'+num(c.value))}" target="_blank" rel="noopener">${ic(I[k])}<div><b>${esc(c.name)}</b><span dir="ltr">${esc(c.value)}</span></div></a></li>`}).join('');
  all=[...document.querySelectorAll('#cat .card')].map(a=>{const t=norm(a.textContent+' '+a.dataset.k);return{a,t:t+' '+t.replace(/ /g,'')}})};
 let open='',list='',from='';
+// the timed offer (texts/offer, started from the panel): it ends at a real time, and nothing of it shows after that
+const money=v=>Number(v).toFixed(3)+' ر.ع',O=$('#offer');let oSeen='',oTick=0;
+const oLive=()=>{const o=OVER.texts.offer;return o&&o.end>Date.now()&&P[o.id]?o:null};
+const left=e=>{const t=Math.max(0,Math.ceil((e-Date.now())/1e3));return[t/3600|0,(t/60|0)%60,t%60].map(n=>String(n).padStart(2,'0'))};
+const showOffer=(o,test)=>{const p=P[o.id],wa=LIST('contacts').find(c=>c.kind==='wa');if(!p)return;O.end=o.end;O.test=!!test;
+ O.innerHTML=`<div class="top"><h2 id="ho">${esc(o.title||'لا تفوّت العرض')}</h2></div><button class="x" type="button" aria-label="إغلاق العرض">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="bd"><img src="${pic(p)}" alt=""><h3>${esc(p.name)}</h3>${o.now?`<div class="pr"><span>${money(o.now)}</span>${o.was?`<s aria-label="السعر قبل العرض ${money(o.was)}">${money(o.was)}</s>`:''}</div>`:''}${o.text?`<p>${esc(o.text)}</p>`:''}<div class="tm" role="timer" aria-label="الوقت الباقي على نهاية العرض">${['ساعة','دقيقة','ثانية'].map(n=>`<span><b></b>${n}</span>`).join('')}</div><div class="do">${wa?`<a href="https://wa.me/${num(wa.value)}?text=${encodeURIComponent('السلام عليكم، أبغى عرض '+p.name+(p.model?' ('+p.model+')':''))}" target="_blank" rel="noopener">اطلبه بالواتساب</a>`:''}<a href="#${esc(p.id)}">${p.added?'شوف المنتج':'شوف طريقة التشغيل'}</a></div></div>`;
+ oTime();if(!O.open)O.showModal()};
+const oTime=()=>{const o=oLive(),s=$('#ost');if(o&&!s.hidden)s.querySelector('bdi').textContent=left(o.end).join(':');if(!o)s.hidden=true;
+ if(O.open||O.end){const t=left(O.end);O.querySelectorAll('.tm b').forEach((b,i)=>b.textContent=t[i]);if(O.open&&!O.test&&(!o||o.end!==O.end))O.close()}
+ clearTimeout(oTick);if(!document.hidden&&(o||O.open))oTick=setTimeout(oTime,1000)};
+const offer=()=>{const o=oLive(),s=$('#ost');s.hidden=!o;if(o){const p=P[o.id];s.innerHTML=`<img src="${pic(p)}" alt=""><span><b>${esc(o.title||'لا تفوّت العرض')}</b>${esc(p.name)}</span><bdi dir="ltr"></bdi>`;s.onclick=()=>showOffer(o);
+  // once per visit, and never over a product or the panel
+  const k=String(o.end);try{oSeen=sessionStorage.getItem('offer')||oSeen}catch{}
+  if(oSeen!==k&&!open&&location.hash!=='#owner'&&!/KhanjarOwner/.test(navigator.userAgent)&&!document.querySelector('dialog[open]')){oSeen=k;try{sessionStorage.setItem('offer',k)}catch{}showOffer(o)}}
+ oTime()};
+O.addEventListener('click',e=>{if(e.target.closest('.x,.do a'))O.close()});document.addEventListener('visibilitychange',oTime);
 // search: every word must be found in the name, model, use or category
 const norm=t=>t.toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/مكواه|مكاوي|كوايات/g,'كوايه').replace(/[-\s./·]+/g,' ').trim();
 const q=$('#q'),find=()=>{const w=norm(q.value).split(' ').filter(Boolean).map(x=>x.length>4&&x.startsWith('ال')?x.slice(2):x);$('#home').hidden=!!w.length;$('#res').hidden=!w.length;if(!w.length)return;
@@ -127,7 +151,7 @@ const route=()=>{const id=location.hash.slice(1),own=id==='owner'&&!!shop,p=Obje
 // bottom bar
 const nav=$('#nav'),mark=n=>{for(const a of nav.querySelectorAll('[data-n]')){const on=a.dataset.n===n;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}};
 const bar=()=>{const h=location.hash.slice(1);nav.hidden=!!open||!$('#own').hidden;mark(list||h==='sections'?'sections':'home')};
-let toTop=false;const go=()=>{route();if(location.hash==='#sections'){q.value='';find();$('#home').scrollIntoView({block:'start'})}if(toTop){toTop=false;scrollTo(0,0)}bar()};
+let toTop=false;const go=()=>{route();if(location.hash==='#sections'){q.value='';find();$('#home').scrollIntoView({block:'start'})}if(toTop){toTop=false;scrollTo(0,0)}bar();offer()};
 nav.onclick=e=>{const b=e.target.closest('[data-d]'),a=e.target.closest('[data-n]');if(b)document.getElementById(b.dataset.d).showModal();else if(a){if(a.dataset.n==='home'){q.value='';find();from='';toTop=true}if(location.hash===a.hash){e.preventDefault();go();if(a.dataset.n==='home')scrollTo({top:0})}}};
 for(const d of document.querySelectorAll('.sheet'))d.onclick=e=>{if(e.target===d)d.close()};
 // the phone keyboard would push the bar over the results
@@ -135,9 +159,9 @@ q.onfocus=()=>nav.classList.toggle('off',matchMedia('(pointer:coarse)').matches)
 // the owner's changes: read live; only the owner and editors get the owner's panel (assets is null for everybody else, and the database refuses their writes)
 let shop=null,due=0;
 const panel=()=>{if(window.ownerPanel)return ownerPanel($('#own'),shop);if(!panel.on){panel.on=1;$('#own').innerHTML='<p style="padding:40px;text-align:center">تفتح لوحة التحكم</p>';const j=document.createElement('script');j.src='owner.js';j.onload=()=>{if(!$('#own').hidden)ownerPanel($('#own'),shop)};j.onerror=()=>{panel.on=0;$('#own').innerHTML='<p style="padding:40px;text-align:center">ما فتحت اللوحة. تأكد من الإنترنت وارجع افتحها.</p>'};document.head.append(j)}};
-const again=()=>{clearTimeout(due);due=setTimeout(()=>{const y=scrollY,o=open;draw();if(q.value)find();if(!$('#own').hidden){}else if(o&&P[o]){for(const s of document.querySelectorAll('#cat>section'))s.hidden=true}else{go();if(!o)scrollTo(0,y)}shop?.changed?.()},60)};
+const again=()=>{clearTimeout(due);due=setTimeout(()=>{const y=scrollY,o=open;draw();if(q.value)find();if(!$('#own').hidden){}else if(o&&P[o]){for(const s of document.querySelectorAll('#cat>section'))s.hidden=true}else{go();if(!o)scrollTo(0,y)}offer();shop?.changed?.()},60)};
 list='';draw();addEventListener('hashchange',go);go();
 (async()=>{if(!window.claude?.use)return;const[db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);if(!db)return;
- if(assets){shop={db,assets,BASE,OVER,LIST,pic,catPic,esc,ic,I,ready:new Set()};$('#gear').hidden=false;if(location.hash==='#owner')go()}
+ if(assets){shop={db,assets,BASE,OVER,LIST,pic,catPic,esc,ic,I,showOffer,left,money,ready:new Set()};$('#gear').hidden=false;if(location.hash==='#owner')go()}
  for(const k of Object.keys(OVER))db.collection(k).onSnapshot(s=>{OVER[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)shop?.ready.add(k);if(s.docs.length||s.docChanges().length)again();else shop?.changed?.()},()=>shop?.lost?.())})().catch(()=>{});
 }</script></body></html>
