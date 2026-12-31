@@ -100,7 +100,7 @@ h2{color:var(--blue);font-size:clamp(23px,3vw,34px)}button{transition:transform 
 #hero #playb{background:#102B87f0;border:1px solid #ffffff4d;padding:2px 22px 0;font-size:17px;box-shadow:0 6px 20px #0006}#playb svg{color:var(--gold);width:20px;height:20px}#hero #rate{color:#fff;font-size:14px;padding:0 14px}
 #hot::before{border-color:#fff;background:var(--blue)}#hot i{border-color:var(--gold)}
 #scene:has(canvas) #hint{animation:bye .6s 5s forwards}@keyframes bye{to{opacity:0;visibility:hidden}}
-@media(max-width:400px){#panel .pick button{padding-inline:5px!important;font-size:13.5px!important;white-space:normal;line-height:1.25}}
+@media(max-width:460px){#panel .pick button{padding-inline:5px!important;font-size:13.5px!important;white-space:normal;line-height:1.25}}
 /* step panel */
 #hero #panel{position:relative;z-index:3;display:flex;flex-direction:column;margin-top:-14px;padding:8px 16px 16px;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -6px 22px #0000001f}#panel>*{order:5}
 #hero #stp{order:1;display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:var(--soft)}#fold{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:14.5px;padding:0 4px}#fold svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--ease)}.fold #fold svg{transform:rotate(180deg)}
@@ -232,7 +232,7 @@ const smooth=(p,n=70)=>new T.CatmullRomCurve3(p.map(q=>v3(q[0],q[1],q[2]===undef
 const bru=()=>mat(0xc4c7cd,{metalness:.8,roughness:.32,envMapIntensity:1,side:T.DoubleSide});
 
 
-const G={};for(const k of ["mach", "sw", "trg", "hop", "cup", "hold", "bowl", "towel", "jug", "whk", "pot", "dish", "skm", "balls", "sink", "pour", "clo", "fog", "cord"])S.add(G[k]=new T.Group);
+const G={};for(const k of ["mach", "sw", "trg", "hop", "cup", "hold", "bowl", "towel", "jug", "whk", "pot", "dish", "skm", "balls", "sink", "pour", "clo", "fog", "brs", "cord"])S.add(G[k]=new T.Group);
 const rrs=(w,h,r)=>{const p=new T.Shape,a=w/2,b=h/2;p.moveTo(-a+r,-b);p.lineTo(a-r,-b);p.quadraticCurveTo(a,-b,a,-b+r);p.lineTo(a,b-r);p.quadraticCurveTo(a,b,a-r,b);p.lineTo(-a+r,b);p.quadraticCurveTo(-a,b,-a,b-r);p.lineTo(-a,-b+r);p.quadraticCurveTo(-a,-b,-a+r,-b);return p};
 const ext=(s,d,b=.1)=>new T.ExtrudeGeometry(s,{depth:d,curveSegments:20,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4});
 const tile=tex(1024,1024,x=>{x.fillStyle='#d9d4cb';x.fillRect(0,0,1024,1024);x.strokeStyle='#bdb7ac';x.lineWidth=5;for(let i=0;i<=5;i++){x.beginPath();x.moveTo(i*205,0);x.lineTo(i*205,1024);x.moveTo(0,i*205);x.lineTo(1024,i*205);x.stroke()}});
@@ -303,6 +303,8 @@ const CT=v3(16,0,-22),HT=v3(17,0,-5);{const g=G.sink;g.position.set(CT.x,0,CT.z)
 const JET=add(G.sink,cyl(.45,.55,1,20),mat(0xaedcf0,{transparent:true,opacity:.6,roughness:.05}));
 const POUR=add(G.pour,cyl(1,.6,1,20),DGH()),WJ=add(G.pour,cyl(.45,.35,1,16),mat(0xaedcf0,{transparent:true,opacity:.65,roughness:.05}));
 add(G.clo,ext(rrs(7,6.4,1.2),.8,.3),mat(0x3f78b8,{roughness:1}),0,0,-.4);
+{const g=G.brs;add(g,bx(2.6,2.3,.8),mat(0xf0c04a,{roughness:.5}),0,1.05,0);add(g,bx(2.8,1.3,1),chrome(),0,2.7,0);add(g,cyl(.55,.75,12,20),mat(0xa8713c,{roughness:.6}),0,9.2,0)}
+const OIL=add(G.cup,lathe([10.4,11.4,12.3,13.4,14.4,15.6].map(y=>[cr(y)-.1,y]),90),mat(0xf2b51d,{transparent:true,opacity:0,roughness:.05,envMapIntensity:1.8,side:T.DoubleSide,depthWrite:false}),0,0,0,4);
 const PL=makePlug(T,G.cord,{exit:[0,30.6,-17],out:[0,-1],wall:[-34,0],ry:90,rest:[-3,17,25],r:.26,via:[[-6,-25],[-20,-20]]});G.pg=PL.plug;
 const fog=[...Array(12)].map(()=>{const o=new T.Sprite(new T.SpriteMaterial({map:fogT,transparent:true,depthWrite:false}));o.userData=[rnd()*2-1,rnd(),rnd()*2-1];o.renderOrder=9;G.fog.add(o);return o});
 const BWL=v3(24,0,2),JG=v3(23,0,-15);
@@ -334,7 +336,7 @@ const bar=(p,ax,f0)=>{const F=()=>{const a=ax(),f=f0();return f.addScaledVector(
 const over={f:()=>vw(-.62,-.6,-.5),n:()=>vw(-.45,-.78,.3)};
 const CORD={p:()=>PL.grip(),f:()=>PL.axis(-.35,.35,-.85),n:()=>PL.axis(-.75,-.6,0),pose:'pinch',a:'pinch'};
 const BT=['sw','trg'];const btnP=k=>k==='sw'?lp(G.sw,0,.4,0):lp(G.trg,0,-.7,0),BTN={sw:1,trg:1};
-let hu=0;const wipeP=()=>lp(M,6.6,27+4.5*Math.sin(hu*9),-.8+1.6*Math.cos(hu*7)),stirP=()=>{const a=hu*22;return v3(BWL.x+3*Math.cos(a),1.6,BWL.z+3*Math.sin(a))};
+let hu=0;const wipeP=()=>lp(M,6.6,27+4.5*Math.sin(hu*9),-.8+1.6*Math.cos(hu*7)),oilP=()=>{const a=.6+hu*10.5,y=12.6+1.5*Math.sin(hu*23),q=cr(y)-1;return lp(G.cup,Math.sin(a)*q,y-1,Math.cos(a)*q)},BD0=v3(.2,.95,-.24).normalize(),stirP=()=>{const a=hu*22;return v3(BWL.x+3*Math.cos(a),1.6,BWL.z+3*Math.sin(a))};
 const GRIP={sw:press('sw',()=>vw(-.5,-.75,-.5),()=>vw(-.4,-.45,.75)),
 hand:bar(()=>lp(M,0,30.6,-11.6),()=>wq(M,0,0,1),()=>v3(-1,-.15,0)),
 cup:{p:()=>lp(G.cup,4.9,10.4,-.8),f:()=>vw(-.8,.1,-.6),n:()=>vw(-.55,.1,-.8),pose:'cup',a:[0,-2.2,-4.6]},
@@ -342,6 +344,7 @@ hop:{p:()=>lp(G.hop,2,26.4,9.3),...over,pose:'pinch',a:'pinch'},
 bowl:{p:()=>lp(G.bowl,8.7,6.4,-2.4),...over,pose:'pinch',a:'pinch'},
 jug:{p:()=>lp(G.jug,3.2,5.6,-1.2),f:()=>vw(-.8,0,-.6),n:()=>vw(-.6,0,-.8),pose:'cup',a:[0,-2.2,-4.6]},
 whk:{p:u=>{hu=u;return stirP().add(v3(1.2,14.6,-.6))},f:()=>vw(-.7,-.25,-.65),n:()=>vw(-.6,-.5,.5),pose:'pinch',a:'pinch'},
+brs:{p:u=>{hu=u;return oilP().addScaledVector(BD0,11.5)},f:()=>vw(-.75,-.2,-.6),n:()=>vw(-.55,-.5,.5),pose:'pinch',a:'pinch'},
 twl:{p:()=>lp(G.towel,9,5.4,4),...over,pose:'pinch',a:'pinch'},
 skm:{p:()=>lp(G.skm,13.4,12.4,-5.6),f:()=>vw(-.75,-.25,-.6),n:()=>vw(-.5,-.6,.5),pose:'pinch',a:'pinch'},
 wipe:{p:u=>{hu=u;return wipeP()},f:()=>vw(-.7,.25,-.65),n:()=>v3(-1,0,0),pose:'flat',a:[0,-1.2,-9]},cord:CORD};GRIP.skim=GRIP.skm;
@@ -369,13 +372,13 @@ const handAt=e=>{ // e = seconds since the step began
  fade('hand',Math.min(1,Math.max(0,o*1.8)))};
 
 
-const fades={};for(const k of ["hand", "cord", "bowl", "towel", "jug", "whk", "pot", "dish", "skm", "sink", "clo"]){fades[k]=[];G[k].traverse(o=>{if(o.isMesh&&!fades[k].some(f=>f.m===o.material))fades[k].push({m:o.material,o:o.material.opacity,t:o.material.transparent,d:o.material.depthWrite})})}
+const fades={};for(const k of ["hand", "cord", "bowl", "towel", "jug", "whk", "pot", "dish", "skm", "sink", "clo", "brs"]){fades[k]=[];G[k].traverse(o=>{if(o.isMesh&&!fades[k].some(f=>f.m===o.material))fades[k].push({m:o.material,o:o.material.opacity,t:o.material.transparent,d:o.material.depthWrite})})}
 const fade=(k,v)=>{G[k].visible=v>.02;for(const f of fades[k]){const tr=f.t||v<.99;if(tr!==f.m.transparent){f.m.transparent=tr;f.m.needsUpdate=true}f.m.opacity=f.o*v;f.m.depthWrite=f.t?f.d:v>.6}};
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const part=(v,a,b)=>ease(Math.min(1,Math.max(0,(v-a)/(b-a))));
 const Ex=v3(1,0,0),Ey=v3(0,1,0),Ez=v3(0,0,1),qt=(ax,a)=>new T.Quaternion().setFromAxisAngle(ax,a);
 // hp/cp: hopper and cup on the table; m: machine beside the holder; c: over the pot; bw bowl shown; wt water in the bowl; mx mixed; cv covered; ri risen; ds dough in the cup; n balls dropped; gd golden; out on the plate
-const Q={hp:0,cp:0,m:0,c:0,bw:0,wt:0,mx:0,cv:0,ri:0,ds:0,sw:0,cab:0,plug:0,pot:0,n:0,gd:0,out:0,sk:0};
+const Q={hp:0,cp:0,m:0,c:0,bw:0,wt:0,mx:0,cv:0,ri:0,ds:0,sw:0,cab:0,plug:0,pot:0,n:0,gd:0,out:0,sk:0,oil:0};
 let goal={...Q},from={...Q},t0=0,moving=false,st={},prog='bag',fts=[],RT=null;
 const V={az:70,el:16,d:110,y:16,z:0,x:0,zoom:1};let vf={...V},vg={...V};
 const c0=new T.Color,c9=new T.Color;
@@ -398,6 +401,7 @@ const pose=t=>{const w=still?0:t/1000,e=(t-t0)/1000,act=g=>acts.find(x=>x.g===g&
  S.updateMatrixWorld(true);
  const sh=(k,g,f)=>{const A=acts.find(x=>x.g===g),u=A?(e-A.a)/(A.b-A.a):-1;fade(k,u>-.1&&u<1.1?Math.min(1,Math.max(0,Math.min((u+.1)*10,(1.1-u)*10))):0);if(A){hu=Math.min(1,Math.max(0,u));f(hu)}};
  sh('whk','whk',()=>{const p=stirP();G.whk.position.copy(p);G.whk.quaternion.setFromUnitVectors(Ey,v3(.1,.98,-.05).normalize())});
+ OIL.visible=Q.oil>.02;OIL.material.opacity=.34*Q.oil;sh('brs','brs',()=>{G.brs.position.copy(oilP());G.brs.quaternion.setFromUnitVectors(Ey,BD0)});
  sh('clo','wipe',()=>{G.clo.position.copy(wipeP());G.clo.rotation.set(hu*2,Math.PI/2,0)});
  // skimmer: stirs the balls, then carries them to the plate
  let sw2=0;if(acts.some(x=>x.g==='skim')){sh('skm','skim',u=>{const k=Q.out,m=part(k,.3,.75),p=v3(0,OY-1.6,PZ).lerp(v3(PLT.x,3.4,PLT.z),m);p.y+=11*Math.sin(Math.PI*part(k,.12,.95));G.skm.position.copy(p)})}else sh('skm','skm',u=>{const a=u*19;sw2=a*.12;G.skm.position.set(4.6*Math.cos(a),OY-1.2,PZ+4.6*Math.sin(a))});
@@ -436,6 +440,7 @@ c:(t,tm,E,N)=>{tm.c=[t,3.4];acts.push({a:t-.05,b:N.c>.5?1e9:t+3.5,g:'hand'});ret
 drop:(t,tm,E)=>{acts.push({a:-1,b:1e9,g:'hand'});fts.push({a:t,b:t+.5,g:'trg'},{a:t+.7,b:t+1.2,g:'trg'});tm.n=[t+1.5,9.5,0];E(t+11.2);return t},
 stir:(t,tm)=>{acts.push({a:t,b:t+5,g:'skm'});tm.gd=[t,4.8];return t+5.7},
 out:(t,tm)=>{acts.push({a:t,b:t+4.4,g:'skim'});tm.out=[t,4.3,0];return t+5},
+oil:(t,tm)=>{acts.push({a:t,b:t+4.4,g:'brs'});tm.oil=[t+.4,3.6];return t+5},
 wipe:t=>{acts.push({a:t,b:t+4,g:'wipe'});return t+4.8}};
 const plan=(s,F,N)=>{let t=.6;const tm={};acts=[];fts=[];over_=0;RT=null;if(!s.hand)return tm;let end=0;const E=x=>end=Math.max(end,x);
  for(const k of s.o||[]){
@@ -454,24 +459,25 @@ return{go,btn:k=>btnP(k).toArray(),set:p=>{prog=p;kick()},nudge,canvas:el,at:(..
 </script>
 <script>{
 const $=s=>document.querySelector(s),sc=$('#scene');
-const D={hp:0,cp:0,m:0,c:0,bw:0,wt:0,mx:0,cv:0,ri:0,ds:0,sw:0,cab:0,plug:0,pot:0,n:0,gd:0,out:0,sk:0};
+const D={hp:0,cp:0,m:0,c:0,bw:0,wt:0,mx:0,cv:0,ri:0,ds:0,sw:0,cab:0,plug:0,pot:0,n:0,gd:0,out:0,sk:0,oil:0};
 let prog='bag';
 const DISH={bag:['كيس كامل'],small:['300 جرام']};
-const AV=[66,18,168,20,-13,4],BV=[62,28,108,8,-3,18],FV=[62,16,156,20,1,8],PV=[112,18,172,20,8,0],KV=[100,24,168,17,17,3],SV=[140,24,120,20,-4,0],TV=[74,30,150,10,18,8],CV=[66,18,168,20,-13,6];
+const AV=[66,18,168,20,-13,4],OV=[66,34,112,9,-19,11],BV=[62,28,108,8,-3,18],FV=[62,16,156,20,1,8],PV=[112,18,172,20,8,0],KV=[100,24,168,17,17,3],SV=[140,24,120,20,-4,0],TV=[74,30,150,10,18,8],CV=[66,18,168,20,-13,6];
 const big=()=>prog==='bag',DG={bw:1,wt:1,mx:1},RD={ds:1,cab:1,plug:1,sw:1,pot:1};
 const M={
 asm:[
-[{m:1,cp:1,hp:1},()=>J.at('cup',4,12,0),AV,'اغسل القطع أول مرة','الكوب والقمع بالماء، والماكينة بقماش رطب بس.','ركّب الكوب'],
-[{m:1,hp:1,o:['cp']},()=>J.at('hop',2,25,8),AV,'دخّل الكوب من تحت ولفّه','لين تجي كلمة LOCK عند السهم.','ركّب القمع'],
-[{m:1,o:['hp']},()=>J.at('mach',0,30.6,-11),AV,'حط القمع في الفتحة اللي قدام','منه يدخل العجين.','حطه على الحامل'],
-[{o:['m']},null,AV,'حط الجهاز على الحامل','امسكه من المقبض ونزّله بهدوء.','جهّز العجين']],
+[{m:1,cp:1,hp:1},()=>J.at('cup',4,12,0),AV,'اغسل القطع أول مرة','الكوب والقمع بالماء، والماكينة بقماش رطب بس.','ادهن الكوب'],
+[{m:1,cp:1,hp:1,oil:1,o:['oil']},()=>J.at('cup',4,12,0),OV,'ادهن كوب الماكينة من داخل بشوية زيت','هذا كوب الجهاز نفسه اللي ينزل منه العجين، مو الوعاء اللي تخلط فيه. الزيت يخلي العجين ما يلزق.','ركّب الكوب'],
+[{m:1,hp:1,oil:1,o:['cp']},()=>J.at('hop',2,25,8),AV,'دخّل الكوب من تحت ولفّه','لين تجي كلمة LOCK عند السهم.','ركّب القمع'],
+[{m:1,oil:1,o:['hp']},()=>J.at('mach',0,30.6,-11),AV,'حط القمع في الفتحة اللي قدام','منه يدخل العجين.','حطه على الحامل'],
+[{oil:1,o:['m']},null,AV,'حط الجهاز على الحامل','امسكه من المقبض ونزّله بهدوء.','جهّز العجين']],
 dough:[
 [{bw:1},()=>J.at('jug',2,6,0),BV,'كم تبغى تسوي؟',()=>big()?'كيس كامل مع خميرته و420 مل ماء دافي: حوالي 80 حبة.':'300 جرام مع 3 جرام خميرة و240 مل ماء دافي: حوالي 50 حبة.','صب الماء'],
 [{bw:1,wt:1,o:['jug']},()=>J.at('bowl',0,4,0),BV,()=>'صب '+(big()?'420':'240')+' مل ماء دافي','قيسه بكوب القياس اللي في الكرتون.','اخلطه'],
 [{...DG,o:['mix']},()=>J.at('bowl',0,4,0),BV,'اخلطه زين','لين يصير العجين ناعم.','غطّه'],
 [{...DG,cv:1,ri:1,o:['cv','rise']},()=>J.at('bowl',0,7,0),BV,'غطّه بقماش 45 دقيقة','في مكان دافي وبعيد عن الهوا.','اخلطه مرة ثانية'],
-[{...DG,ri:.4,o:['again']},()=>J.at('hop',0,26,6),BV,'اخلطه مرة ثانية قبل الاستخدام','وادهن جوانب الكوب بشوية زيت.','عبّ العجين'],
-[{...DG,ri:.4,ds:1,o:['fill']},null,FV,'صب العجين من القمع','والجهاز ثابت على الطاولة. لا يطلع العجين فوق خط MAX.','ابدأ القلي']],
+[{...DG,ri:.4,o:['again']},()=>J.at('hop',0,26,6),BV,'اخلطه مرة ثانية قبل الاستخدام','حرّكه زين وهو في وعاء العجين.','عبّ العجين'],
+[{...DG,ri:.4,ds:1,o:['fill']},null,FV,'صب العجين من القمع','بعد ما دهنت كوب الماكينة بالزيت. خلّ الجهاز ثابت على الطاولة، ولا يطلع العجين فوق خط MAX.','ابدأ القلي']],
 fry:[
 [{ds:1,pot:1,cab:1,plug:1,o:['plug']},()=>J.btn('sw'),PV,'سخّن الزيت ووصّل الفيشة','حرارة الزيت من 190 إلى 215.','شغّله'],
 [{ds:1,pot:1,cab:1,plug:1,sw:1,o:['sw']},()=>J.at('mach',0,30.6,-11),SV,'شغّل المفتاح الصغير ورا','تحت الشاشة.','ارفعه فوق الزيت'],
