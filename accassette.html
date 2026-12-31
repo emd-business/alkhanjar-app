@@ -100,7 +100,7 @@ h2{color:var(--blue);font-size:clamp(23px,3vw,34px)}button{transition:transform 
 #hero #playb{background:#102B87f0;border:1px solid #ffffff4d;padding:2px 22px 0;font-size:17px;box-shadow:0 6px 20px #0006}#playb svg{color:var(--gold);width:20px;height:20px}#hero #rate{color:#fff;font-size:14px;padding:0 14px}
 #hot::before{border-color:#fff;background:var(--blue)}#hot i{border-color:var(--gold)}
 #scene:has(canvas) #hint{animation:bye .6s 5s forwards}@keyframes bye{to{opacity:0;visibility:hidden}}
-@media(max-width:400px){#panel .pick button{padding-inline:5px!important;font-size:13.5px!important;white-space:normal;line-height:1.25}}
+@media(max-width:460px){#panel .pick button{padding-inline:5px!important;font-size:13.5px!important;white-space:normal;line-height:1.25}}
 /* step panel */
 #hero #panel{position:relative;z-index:3;display:flex;flex-direction:column;margin-top:-14px;padding:8px 16px 16px;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -6px 22px #0000001f}#panel>*{order:5}
 #hero #stp{order:1;display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:var(--soft)}#fold{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:14.5px;padding:0 4px}#fold svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--ease)}.fold #fold svg{transform:rotate(180deg)}
@@ -397,6 +397,13 @@ const drawP=s=>x=>{const n=s.ps,B='#102B87',w=480,G1='#6b7180';x.fillStyle='#fff
  if(n===5){bar('Add device');TX(x,'WIFI name',40,250,30,G1,'left');RR(x,40,270,400,76,14,'#eef0f6');TX(x,'Home_2.4G',60,322,34,'#15181f','left');TX(x,'password',40,410,30,G1,'left');RR(x,40,430,400,76,14,'#eef0f6');TX(x,'••••••••'.slice(0,Math.round(s.pp*8)),60,482,40,'#15181f','left');Btn('Start the configuration',750);if(s.go>0){RR(x,60,620,360,16,8,'#dde2ef');RR(x,60,620,20+340*Math.min(1,s.go),16,8,'#EAC12B')}}
  if(n===6){bar('Device List');RR(x,24,170,432,130,22,'#eef2fc');icon(90,235,44);TX(x,'Air-conditioner',150,248,34,'#15181f','left');wifi(x,424,250,26,'#1f8a4c');Btn('Add device',826)}
  if(n===7){bar('Air-conditioner');x.strokeStyle='#28b7e0';x.lineWidth=16;x.beginPath();x.arc(240,390,160,2.4,.75);x.stroke();TX(x,s.tp+'°',250,430,120,B);TX(x,'COOL',240,500,36,'#28b7e0');RR(x,60,600,150,90,45,'#e6eaf6');TX(x,'−',135,664,64,B);RR(x,270,600,150,90,45,'#e6eaf6');TX(x,'+',345,666,64,B);Btn('ON/OFF',760)}
+ const nh='#1565d8',nic=(a,b,r)=>{RR(x,a-r,b-r,2*r,2*r,r*.4,nh);x.strokeStyle='#fff';x.lineWidth=r*.16;x.lineJoin='round';x.beginPath();x.moveTo(a-r*.6,b);x.lineTo(a,b-r*.55);x.lineTo(a+r*.6,b);x.moveTo(a-r*.42,b);x.lineTo(a-r*.42,b+r*.55);x.lineTo(a+r*.42,b+r*.55);x.lineTo(a+r*.42,b);x.stroke()};
+ if(n===9){bar('متجر التطبيقات');nic(240,300,90);TX(x,'NetHome Plus',240,470,48,'#15181f');Btn(s.pp>.9?'Open':s.pp>.02?'...':'Install',560,'#1f8a4c')}
+ if(n===10){bar('NetHome Plus');nic(240,220,60);TX(x,'حساب جديد',240,350,38,'#15181f');for(const [t,y] of [['Email',400],['Password',500]]){RR(x,40,y,400,80,14,'#eef0f6');TX(x,t,60,y+52,30,'#a4a9b5','left')}Btn('Sign up',750,nh)}
+ if(n===11){bar('NetHome Plus');TX(x,'لا يوجد جهاز',240,460,34,'#a4a9b5');Btn('+ Add Device',826,nh)}
+ if(n===12){bar('+ Add Device');RR(x,40,190,400,250,22,'#eef2fc');RR(x,110,255,260,74,18,'#fff');x.fillStyle='#b9c0d0';x.fillRect(130,306,220,8);TX(x,'Air Conditioner',240,400,34,'#15181f');Btn('Scan the QR code',520,nh);TX(x,'أو',240,650,32,G1);Btn('Manual Setup',690,'#e6eaf6',60,360,nh)}
+ if(n===13){bar('Wi-Fi');TX(x,'الشبكة',440,250,30,G1,'right');RR(x,40,270,400,76,14,'#eef0f6');TX(x,'Home_2.4G',60,322,34,'#15181f','left');TX(x,'كلمة السر',440,410,30,G1,'right');RR(x,40,430,400,76,14,'#eef0f6');TX(x,'••••••••'.slice(0,Math.round(s.pp*8)),60,482,40,'#15181f','left');Btn('OK',750,nh);if(s.go>0){RR(x,60,620,360,16,8,'#dde2ef');RR(x,60,620,20+340*Math.min(1,s.go),16,8,'#EAC12B')}}
+ if(n===14){bar('NetHome Plus');RR(x,24,170,432,130,22,'#eef2fc');nic(90,235,44);TX(x,'Air Conditioner',150,230,32,'#15181f','left');TX(x,'online',150,274,28,'#1f8a4c','left');wifi(x,424,250,26,'#1f8a4c');Btn('+ Add Device',826,nh)}
  if(n===8){bar('الواي فاي');RR(x,60,220,360,360,30,'#eef0f6');let q=5;for(let i=0;i<13;i++)for(let j=0;j<13;j++){q=q*16807%2147483647;const c=(i<4||i>8)&&j<4||i<4&&j>8;if(c||q%2)continue;x.fillStyle='#15181f';x.fillRect(100+i*21,260+j*21,21,21)}for(const [a,b] of [[0,0],[10,0],[0,10]]){x.fillStyle='#15181f';x.fillRect(100+a*21,260+b*21,63,63);x.fillStyle='#eef0f6';x.fillRect(110+a*21,270+b*21,43,43);x.fillStyle='#15181f';x.fillRect(120+a*21,280+b*21,23,23)}TX(x,'امسح الرمز اللي',240,680,38,'#15181f');TX(x,'في ورقة الواي فاي',240,732,38,'#15181f')}};
 // ---- air: ribbons that leave the outlet, colour by mode
 const AIR=G.air,airT=(()=>{const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d');x.strokeStyle='#fff';x.lineWidth=9;x.lineCap=x.lineJoin='round';for(let i=0;i<4;i++){const g=.35+.16*i;x.globalAlpha=.95;x.beginPath();x.moveTo(12,20+i*64);x.lineTo(32,42+i*64);x.lineTo(52,20+i*64);x.stroke()}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.y=1.5;return t})();
@@ -482,7 +489,7 @@ const Ex=v3(1,0,0),Ey=v3(0,1,0),Ez=v3(0,0,1),qt=(ax,a)=>new T.Quaternion().setFr
 // pw md tp sp ud lr tm tf mn fn lk: what the remote and the unit are set to; ph ps pp go: phone, its screen, typing, progress; bk bc bt: remote turned round, battery cover, batteries; rm: remote and table shown; od: outdoor unit; pn ft dry du wsh: panel, filters, drying, dust, basin; brk: breaker on
 const Q={pw:0,md:2,tp:24,sp:5,ud:0,lr:0,tm:0,tf:0,mn:0,fn:0,lk:0,ph:0,ps:1,pp:0,go:0,bk:0,bc:0,bt:1,rm:1,od:0,pn:0,ft:0,dry:0,du:0,wsh:0,brk:1,cut:0,wk:0};
 let goal={...Q},from={...Q},t0=0,moving=false,st={},prog='cas3',fts=[],RT=null;
-const V={az:-24,el:12,d:300,y:70,z:-20,x:20,zoom:1};let vf={...V},vg={...V};const inA=(g,t0_)=>{const e=t0_,A=acts.find(x=>x.g===g&&e>=x.a-.5&&e<=x.b+.3);return A?[A,Math.min(1,Math.max(0,(e-A.a)/(A.b-A.a)))]:null};
+const V={az:-24,el:12,d:300,y:70,z:-20,x:20,zoom:1,fv:30};let vf={...V},vg={...V};const inA=(g,t0_)=>{const e=t0_,A=acts.find(x=>x.g===g&&e>=x.a-.5&&e<=x.b+.3);return A?[A,Math.min(1,Math.max(0,(e-A.a)/(A.b-A.a)))]:null};
 
 let OVR=[],BPT=[],BASE={},lvA=0,lt_=0,fl_=0;const sv=(k,e)=>{if(still||!acts.length)return Q[k];let v,h=0;for(const [t,q,x] of OVR)if(q===k){if(!h){h=1;v=BASE[k]}if(e>=t)v=x}return h?v:Q[k]};
 const pose=t=>{const e=(t-t0)/1000,o=cf(),A=isA();for(const id in FRG){FRG[id].g.visible=FRG[id]===o;FRG[id].od.g.visible=FRG[id]===o}
@@ -509,7 +516,7 @@ const pose=t=>{const e=(t-t0)/1000,o=cf(),A=isA();for(const id in FRG){FRG[id].g
  o.lv.forEach((l,i)=>l.rotation.x=lvA*(s.md===4?.95:.55+.25*su));for(const m of AK){const L=42+fl_*12;m.scale.set(9,L*(s.md===4?2.2:1.1+.5*su),L)}WL.visible=!window.NW;shM.position.z=62;shM.visible=Q.rm>.5&&!window.NW;if(window.NW){G.tb.visible=G.br.visible=G.air.visible=false;R_.position.set(-34,74,-6);R_.scale.setScalar(2.4)}
  S.updateMatrixWorld(true);handAt(e)};
 const DPC='#8fe3ff';
-const place=()=>{const asp=cam.aspect,d=V.d*V.zoom*Math.max(1,1.02/asp),e=V.el*rad,a=V.az*rad;cam.position.set(V.x+Math.sin(a)*Math.cos(e)*d,V.y+Math.sin(e)*d,Math.cos(a)*Math.cos(e)*d+V.z);cam.lookAt(V.x,V.y,V.z);cam.updateMatrixWorld()};
+const place=()=>{if(cam.fov!==V.fv){cam.fov=V.fv;cam.updateProjectionMatrix()}const asp=cam.aspect,d=V.d*V.zoom*Math.max(1,1.02/asp),e=V.el*rad,a=V.az*rad;cam.position.set(V.x+Math.sin(a)*Math.cos(e)*d,V.y+Math.sin(e)*d,Math.cos(a)*Math.cos(e)*d+V.z);cam.lookAt(V.x,V.y,V.z);cam.updateMatrixWorld()};
 let raf=0,vis=true;const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(tick)};
 let tv=0,over_=0;const tick=()=>{raf=0;const now=performance.now(),e=(now-t0)/1000;let busy=e<over_&&!still;
  if(moving){let left=false;for(const k in Q){const [del,len,soft]=(st.time||{})[k]||[0,.9,1],x=still?1:Math.min(1,Math.max(0,(e-del)/len));if(x<1)left=true;Q[k]=mix(from[k],goal[k],soft?ease(x):x);}moving=left}
@@ -520,7 +527,7 @@ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.se
 const rob=new ResizeObserver(size);rob.observe(box);new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(box);
 // drag sideways to turn; vertical swipes on touch still scroll the page; two fingers zoom
 const pts=new Map;let gap=0;const el=R.domElement;el.style.touchAction='pan-y';
-const free=()=>{vg=null};const clampV=()=>{V.el=Math.min(75,Math.max(-40,V.el));V.zoom=Math.min(1.4,Math.max(.45,V.zoom))};
+const free=()=>{vg=null};const clampV=()=>{V.el=Math.min(75,Math.max(-40,V.el));V.zoom=Math.min(2.2,Math.max(.45,V.zoom))};
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0;free()};
 el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){V.az-=(e.clientX-p[0])*.45;V.el+=(e.clientY-p[1])*.35}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)V.zoom*=gap/g;gap=g}clampV();kick()};
 el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
@@ -540,11 +547,11 @@ const plan=(s,F,N)=>{let t=.6;const tm={};acts=[];OVR=[];BPT=[];CUR={};BASE={...
  for(const k in Q)if(!tm[k])tm[k]=[0,.3];
  const fin=acts.filter(a=>a.b<1e8);over_=acts.length||end?Math.max(t-.4,end,fin.length?fin[fin.length-1].b+.7:0):0;return tm};
 const go=(s,view,jump)=>{from={...Q};if(jump)for(const k in Q)Q[k]=from[k]=s.q[k];goal={...Q,...s.q};st={time:plan(s,from,goal)};
- const [az,elv,d,y,z=0,x=0]=view;vf={...V};vg={az:V.az+((az-V.az+540)%360+360)%360-180,el:elv,d,y,z,x,zoom:1};t0=tv=performance.now();moving=true;kick();return over_};
-const nudge=(az,z)=>{vf={...V};vg={...V,az:V.az+az,zoom:Math.min(1.4,Math.max(.45,V.zoom*z))};tv=performance.now();kick()};
+ const [az,elv,d,y,z=0,x=0,fv=30]=view;vf={...V};vg={az:V.az+((az-V.az+540)%360+360)%360-180,el:elv,d,y,z,x,fv,zoom:1};t0=tv=performance.now();moving=true;kick();return over_};
+const nudge=(az,z)=>{vf={...V};vg={...V,az:V.az+az,zoom:Math.min(2.2,Math.max(.45,V.zoom*z))};tv=performance.now();kick()};
 const spot=p=>p[0]==='btn'?btnP(p[1]):typeof p[0]==='string'?lp(G[p[0]],...p.slice(1)):v3(...p);
 return{go,btn:k=>btnP(k).toArray(),set:p=>{prog=p;kick()},nudge,canvas:el,at:(...p)=>spot(p).toArray(),
- shot:(q,view,points=[],pg)=>{if(pg)prog=pg;fts=[];Object.assign(Q,q);acts=[];moving=false;[V.az,V.el,V.d,V.y,V.z=0,V.x=0]=view;V.zoom=1;vg=null;t0=performance.now();pose(t0);place();R.render(S,cam);
+ shot:(q,view,points=[],pg)=>{if(pg)prog=pg;fts=[];Object.assign(Q,q);acts=[];moving=false;[V.az,V.el,V.d,V.y,V.z=0,V.x=0,V.fv=30]=view;V.zoom=1;vg=null;t0=performance.now();pose(t0);place();R.render(S,cam);
  return{png:el.toDataURL('image/png'),at:points.map(p=>{const v=spot(p).project(cam);return[(v.x+1)*50,(1-v.y)*50].map(Math.round)})}}}};
 </script>
 <script>{
@@ -552,7 +559,7 @@ const $=s=>document.querySelector(s),sc=$('#scene');
 const D={pw:0,md:2,tp:24,sp:5,ud:0,lr:0,tm:0,tf:0,mn:0,fn:0,lk:0,ph:0,ps:1,pp:0,go:0,bk:0,bc:0,bt:1,rm:1,od:0,pn:0,ft:0,dry:0,du:0,wsh:0,brk:1,cut:0,wk:0};
 let prog='cas3';
 const DISH={cas3:["3 طن"],cas4:["4 طن"]};
-const FV=[-16,5,560,76,-40,46],RV=[0,1,41,46.9,62,0],RV2=[0,1,52,47.6,62,0],AV=[0,-4,99,62,60,0],PV=[0,1,54,48.4,60,0],BV=[-12,2,50,47,62,0],UV=[-14,-24,205,120,-62,0],BRV=[-8,2,230,72,-110,56];
+const FV=[-16,5,560,76,-40,46],RV=[-6,-9,40,54,62,0,60],RV2=[-6,-9,50,55,62,0,60],AV=[-14,-9,98,72,60,2,54],PV=[-6,-9,46,54.5,62,0,60],BV=[-8,-9,44,54,62,0,60],UV=[-14,-18,205,116,-62,0,40],BRV=[-8,-3,330,92,-110,24];
 const M={
 use:[
 [{pw:1,od:1,bt:0},null,FV,()=>'كاسيت سقفي '+(prog==='cas4'?'4':'3')+' طن','يتركب في السقف والهوا يطلع من 4 جهات. حار وبارد.','البطاريات'],

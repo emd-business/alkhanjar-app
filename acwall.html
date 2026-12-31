@@ -457,7 +457,7 @@ const Ex=v3(1,0,0),Ey=v3(0,1,0),Ez=v3(0,0,1),qt=(ax,a)=>new T.Quaternion().setFr
 // pw md tp sp ud lr tm tf mn fn lk: what the remote and the unit are set to; ph ps pp go: phone, its screen, typing, progress; bk bc bt: remote turned round, battery cover, batteries; rm: remote and table shown; od: outdoor unit; pn ft dry du wsh: panel, filters, drying, dust, basin; brk: breaker on
 const Q={pw:0,md:2,tp:24,sp:5,ud:0,lr:0,tm:0,tf:0,mn:0,fn:0,lk:0,ph:0,ps:1,pp:0,go:0,bk:0,bc:0,bt:1,rm:1,od:0,pn:0,ft:0,dry:0,du:0,wsh:0,brk:1,cut:0,wk:0};
 let goal={...Q},from={...Q},t0=0,moving=false,st={},prog='inv15',fts=[],RT=null;
-const V={az:-24,el:12,d:300,y:70,z:-20,x:20,zoom:1};let vf={...V},vg={...V};const inA=(g,t0_)=>{const e=t0_,A=acts.find(x=>x.g===g&&e>=x.a-.5&&e<=x.b+.3);return A?[A,Math.min(1,Math.max(0,(e-A.a)/(A.b-A.a)))]:null};
+const V={az:-24,el:12,d:300,y:70,z:-20,x:20,zoom:1,fv:30};let vf={...V},vg={...V};const inA=(g,t0_)=>{const e=t0_,A=acts.find(x=>x.g===g&&e>=x.a-.5&&e<=x.b+.3);return A?[A,Math.min(1,Math.max(0,(e-A.a)/(A.b-A.a)))]:null};
 
 let OVR=[],BPT=[],BASE={},lvA=0,lt_=0,fl_=0;const sv=(k,e)=>{if(still||!acts.length)return Q[k];let v,h=0;for(const [t,q,x] of OVR)if(q===k){if(!h){h=1;v=BASE[k]}if(e>=t)v=x}return h?v:Q[k]};
 const pose=t=>{const e=(t-t0)/1000,o=cf(),A=isA();for(const id in FRG){FRG[id].g.visible=FRG[id]===o;FRG[id].od.g.visible=FRG[id]===o}
@@ -490,7 +490,7 @@ const pose=t=>{const e=(t-t0)/1000,o=cf(),A=isA();for(const id in FRG){FRG[id].g
  for(const m of DUS)m.opacity=Q.du;fade('bs',Q.wsh);shM.position.z=Q.wsh>.5?14:62;shM.visible=(Q.wsh>.5||Q.rm>.5)&&!window.NW;
  S.updateMatrixWorld(true);handAt(e)};
 const DPC='#2f9cc4';
-const place=()=>{const asp=cam.aspect,d=V.d*V.zoom*Math.max(1,1.02/asp),e=V.el*rad,a=V.az*rad;cam.position.set(V.x+Math.sin(a)*Math.cos(e)*d,V.y+Math.sin(e)*d,Math.cos(a)*Math.cos(e)*d+V.z);cam.lookAt(V.x,V.y,V.z);cam.updateMatrixWorld()};
+const place=()=>{if(cam.fov!==V.fv){cam.fov=V.fv;cam.updateProjectionMatrix()}const asp=cam.aspect,d=V.d*V.zoom*Math.max(1,1.02/asp),e=V.el*rad,a=V.az*rad;cam.position.set(V.x+Math.sin(a)*Math.cos(e)*d,V.y+Math.sin(e)*d,Math.cos(a)*Math.cos(e)*d+V.z);cam.lookAt(V.x,V.y,V.z);cam.updateMatrixWorld()};
 let raf=0,vis=true;const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(tick)};
 let tv=0,over_=0;const tick=()=>{raf=0;const now=performance.now(),e=(now-t0)/1000;let busy=e<over_&&!still;
  if(moving){let left=false;for(const k in Q){const [del,len,soft]=(st.time||{})[k]||[0,.9,1],x=still?1:Math.min(1,Math.max(0,(e-del)/len));if(x<1)left=true;Q[k]=mix(from[k],goal[k],soft?ease(x):x);}moving=left}
@@ -501,7 +501,7 @@ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.se
 const rob=new ResizeObserver(size);rob.observe(box);new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(box);
 // drag sideways to turn; vertical swipes on touch still scroll the page; two fingers zoom
 const pts=new Map;let gap=0;const el=R.domElement;el.style.touchAction='pan-y';
-const free=()=>{vg=null};const clampV=()=>{V.el=Math.min(75,Math.max(-2,V.el));V.zoom=Math.min(1.4,Math.max(.45,V.zoom))};
+const free=()=>{vg=null};const clampV=()=>{V.el=Math.min(75,Math.max(-2,V.el));V.zoom=Math.min(2.2,Math.max(.45,V.zoom))};
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0;free()};
 el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){V.az-=(e.clientX-p[0])*.45;V.el+=(e.clientY-p[1])*.35}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)V.zoom*=gap/g;gap=g}clampV();kick()};
 el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
@@ -521,11 +521,11 @@ const plan=(s,F,N)=>{let t=.6;const tm={};acts=[];OVR=[];BPT=[];CUR={};BASE={...
  for(const k in Q)if(!tm[k])tm[k]=[0,.3];
  const fin=acts.filter(a=>a.b<1e8);over_=acts.length||end?Math.max(t-.4,end,fin.length?fin[fin.length-1].b+.7:0):0;return tm};
 const go=(s,view,jump)=>{from={...Q};if(jump)for(const k in Q)Q[k]=from[k]=s.q[k];goal={...Q,...s.q};st={time:plan(s,from,goal)};
- const [az,elv,d,y,z=0,x=0]=view;vf={...V};vg={az:V.az+((az-V.az+540)%360+360)%360-180,el:elv,d,y,z,x,zoom:1};t0=tv=performance.now();moving=true;kick();return over_};
-const nudge=(az,z)=>{vf={...V};vg={...V,az:V.az+az,zoom:Math.min(1.4,Math.max(.45,V.zoom*z))};tv=performance.now();kick()};
+ const [az,elv,d,y,z=0,x=0,fv=30]=view;vf={...V};vg={az:V.az+((az-V.az+540)%360+360)%360-180,el:elv,d,y,z,x,fv,zoom:1};t0=tv=performance.now();moving=true;kick();return over_};
+const nudge=(az,z)=>{vf={...V};vg={...V,az:V.az+az,zoom:Math.min(2.2,Math.max(.45,V.zoom*z))};tv=performance.now();kick()};
 const spot=p=>p[0]==='btn'?btnP(p[1]):typeof p[0]==='string'?lp(G[p[0]],...p.slice(1)):v3(...p);
 return{go,btn:k=>btnP(k).toArray(),set:p=>{prog=p;kick()},nudge,canvas:el,at:(...p)=>spot(p).toArray(),
- shot:(q,view,points=[],pg)=>{if(pg)prog=pg;fts=[];Object.assign(Q,q);acts=[];moving=false;[V.az,V.el,V.d,V.y,V.z=0,V.x=0]=view;V.zoom=1;vg=null;t0=performance.now();pose(t0);place();R.render(S,cam);
+ shot:(q,view,points=[],pg)=>{if(pg)prog=pg;fts=[];Object.assign(Q,q);acts=[];moving=false;[V.az,V.el,V.d,V.y,V.z=0,V.x=0,V.fv=30]=view;V.zoom=1;vg=null;t0=performance.now();pose(t0);place();R.render(S,cam);
  return{png:el.toDataURL('image/png'),at:points.map(p=>{const v=spot(p).project(cam);return[(v.x+1)*50,(1-v.y)*50].map(Math.round)})}}}};
 </script>
 <script>{
@@ -534,7 +534,7 @@ const D={pw:0,md:2,tp:24,sp:5,ud:0,lr:0,tm:0,tf:0,mn:0,fn:0,lk:0,ph:0,ps:1,pp:0,
 let prog='inv15';
 const DISH={inv15:["إنفرتر 1.5 طن"],inv2:["إنفرتر 2 طن"],inv25:["إنفرتر 2.5 طن"],rot15:["روتاري 1.5 طن"],rot2:["روتاري 2 طن"],rot25:["روتاري 2.5 طن"],rot3:["روتاري 3 طن"]};
 const A=()=>prog.startsWith('inv'),SZ={inv15:[97.5,'24 لين 35','1.5'],inv2:[105.5,'31 لين 46','2'],inv25:[126,'37 لين 55','2.5'],rot15:[108,'24 لين 35','1.5'],rot2:[108,'31 لين 46','2'],rot25:[126,'37 لين 55','2.5'],rot3:[126,'43 لين 63','3']},z=()=>SZ[prog];
-const FV=[-16,7,470,58,-20,44],RV=[0,1,41,46.9,62,0],RV2=[0,1,52,47.6,62,0],AV=[0,1,88,60,60,0],PV=[0,1,54,48.4,60,0],BV=[-12,2,50,47,62,0],FNV=[-24,10,250,82,-46,4],TV=[-24,26,330,44,-14,6],BRV=[-14,6,170,66,-50,48];
+const FV=[-16,7,470,58,-20,44],RV=[-5,-4.5,40,50.5,62,0,57],RV2=[-5,-4.5,46,51,62,0,57],AV=[-12,-3,98,64,60,-8,54],PV=[-5,-4.5,44,51,62,0,57],BV=[-8,-4,42,50,62,0,57],FNV=[-24,8,300,78,-46,6],TV=[-24,24,350,48,-14,6],BRV=[-16,5,350,68,-50,12];
 const PN={rm:0,cut:1,brk:0,pn:1};
 const M={
 get use(){return A()?[[{pw:1,od:1,bt:0},null,FV,()=>'مكيف '+(A()?'إنفرتر ':'روتاري ')+z()[2]+' طن',()=>'لغرفة من '+z()[1]+' متر مربع. اختر مكيفك من تحت، والريموت يتغير معه.','البطاريات'],
@@ -600,8 +600,8 @@ clean:[
 [{...PN,ft:1,wsh:1,o:['wsh']},null,TV,'اغسله بماي دافي وصابون خفيف','بدون فرشة خشنة وبدون ماي حار، وبعدها اشطفه.','نشّفه'],
 [{...PN,ft:1,dry:1,o:['dry']},null,TV,'خلّه ينشف في الظل','لا تحطه تحت الشمس، ولا تركّبه وهو رطب.','ركّبه'],
 [{...PN,o:['ft']},null,TV,'رجّع الفلترين مكانهم','دخّل طرف الفلتر من فوق أول، وبعدها اضغطه لين يثبت.','سكّر الغطا'],
-[{rm:0,brk:1,o:['pn','brk|brk=1']},null,[-18,8,270,72,-46,24],'سكّر الغطا وشغّل القاطع','المكيف من برا امسحه بقماشة ناعمة وناشفة.','الوحدة الخارجية'],
-[{od:1,rm:0},null,[-12,8,330,46,-24,84],'الوحدة الخارجية على الفني','لا تفتحها ولا تغسلها بنفسك. ولا تسد هواها.','ارجع للريموت']]};
+[{rm:0,brk:1,o:['pn','brk|brk=1']},null,[-20,7,310,70,-46,20],'سكّر الغطا وشغّل القاطع','المكيف من برا امسحه بقماشة ناعمة وناشفة.','الوحدة الخارجية'],
+[{od:1,rm:0},null,[-14,8,470,56,-24,42],'الوحدة الخارجية على الفني','لا تفتحها ولا تغسلها بنفسك. ولا تسد هواها.','ارجع للريموت']]};
 
 let m='use',i=0,J=null,at=null;
 const hot=$('#hot'),s=f=>typeof f==='function'?f():f;
